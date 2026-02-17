@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/vehicle_sim?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USERNAME:simuser}
+    password: ${DB_PASSWORD:simpass123}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+mqtt:
+  broker:
+    url: tcp://localhost:1883
+    client-id: sim-backend
+    topic: vehicle/location/#
+    qos: 1
+
+logging:
+  level:
+    com.sim: DEBUG
+    org.springframework.web.socket: DEBUG
